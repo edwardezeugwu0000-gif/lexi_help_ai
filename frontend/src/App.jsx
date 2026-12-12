@@ -5,7 +5,9 @@ function App() {
   const [serverStatus, setServerStatus] = useState('checking');
   const [documentTypes, setDocumentTypes] = useState([]);
   const [problem, setProblem] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [facts, setFacts] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   // Ask the backend what it is running and which documents it knows about.
   useEffect(() => {
@@ -23,10 +25,31 @@ function App() {
   // Count words the simple way: split on spaces and ignore empty pieces.
   const wordCount = problem.split(' ').filter((w) => w !== '').length;
 
-  function handleSubmit(event) {
+  // Send the description to the backend, which asks the AI model for the facts.
+  async function handleSubmit(event) {
     event.preventDefault();
     if (wordCount === 0) return;
-    setSubmitted(true);
+
+    setLoading(true);
+    setError('');
+    setFacts(null);
+
+    try {
+      const res = await fetch('/api/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: problem }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || 'Something went wrong.');
+      }
+      setFacts(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -51,23 +74,40 @@ function App() {
             id="problem"
             rows={6}
             value={problem}
-            onChange={(e) => {
-              setProblem(e.target.value);
-              setSubmitted(false);
-            }}
+            onChange={(e) => setProblem(e.target.value)}
             placeholder="e.g. My client has not paid invoice 1042 for £1,250, which was due on 1 March..."
           />
           <div className="form-row">
             <span className="hint">{wordCount} words</span>
-            <button type="submit" className="btn" disabled={wordCount === 0}>
-              Next
+            <button type="submit" className="btn" disabled={wordCount === 0 || loading}>
+              {loading ? 'Checking...' : 'Next'}
             </button>
           </div>
 
-          {submitted && (
-            <p className="result">
-              Thanks, we got your description. Drafting is the next stage and is not built yet.
-            </p>
+          {error && <p className="error">{error}</p>}
+
+          {facts && (
+            <div className="result">
+              <p>
+                <strong>What I understood:</strong> {facts.summary}
+              </p>
+              <p>
+                <strong>Document type:</strong> {facts.document_type}
+              </p>
+              <p>
+                <strong>What you want:</strong> {facts.user_request}
+              </p>
+              {facts.missing_info.length > 0 && (
+                <div>
+                  <strong>Please tell us:</strong>
+                  <ul>
+                    {facts.missing_info.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
         </form>
 

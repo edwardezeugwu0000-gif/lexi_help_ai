@@ -124,9 +124,25 @@ textarea {
 
 .result {
   margin: 16px 0 0;
+  padding: 10px 14px;
+  background: #eef4fb;
+  border: 1px solid #c9daf0;
+  border-radius: 6px;
+}
+
+.result p {
+  margin: 6px 0;
+}
+
+.result ul {
+  margin: 4px 0 0;
+}
+
+.error {
+  margin: 16px 0 0;
   padding: 10px;
-  background: #d7f3e3;
-  color: #17603a;
+  background: #fde2e1;
+  color: #8a1c17;
   border-radius: 6px;
 }
 
