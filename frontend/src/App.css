@@ -1,0 +1,130 @@
+/* Simple styles for Lexi Help AI */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d9e0e7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #1d4e89;
+}
+
+.status {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e4e7eb;
+}
+
+.status.online {
+  background: #d7f3e3;
+  color: #17603a;
+}
+
+.status.offline {
+  background: #fde2e1;
+  color: #8a1c17;
+}
+
+main {
+  flex: 1;
+  margin-top: 24px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+
+.lead {
+  color: #52606d;
+  margin: 0 0 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #d9e0e7;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #bcc6d0;
+  border-radius: 6px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #7b8794;
+  margin: 8px 0 0;
+}
+
+.types {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.types li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #d9e0e7;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px;
+  font-size: 14px;
+  background: #fff8e1;
+  border: 1px solid #f0d67a;
+  border-radius: 6px;
+}

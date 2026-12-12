@@ -1,41 +1,66 @@
-# Edward Project
+# Lexi Help AI
 
-A small web project with a simple frontend and a lightweight backend.
+Describe a civil problem in plain English and get a structured draft of a letter or agreement for England and Wales.
+
+> Lexi Help AI is not a law firm and does not give legal advice.
+
+## What it does (planned)
+- Letter before claim (money owed)
+- Letter to landlord (deposit or repairs)
+- Freelance services agreement
+- Mutual non-disclosure agreement
+
+## Stack
+- **Backend:** Python, FastAPI, Pydantic
+- **Frontend:** React (Vite)
 
 ## Folder layout
 
 ```
-edward project/
-├── backend/     Node.js server and API
-├── frontend/    Web page (HTML, CSS, JavaScript)
+lexi_help_ai/
+├── backend/
+│   ├── app/
+│   │   ├── main.py        API routes
+│   │   └── schemas.py     Document types and data models
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx        Main page
+│   │   ├── App.css        Styles
+│   │   └── main.jsx       Entry point
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
 └── README.md
 ```
 
-## Requirements
-
-- Node.js 18 or newer (no packages to install; the backend uses only built-in modules)
-
 ## Run it
 
+You need Python 3.11+ and Node.js 18+. Use two terminals.
+
+**Terminal 1: backend**
 ```bash
 cd backend
-npm start
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-Then open http://localhost:3000 in your browser.
-
-To use a different port:
-
+**Terminal 2: frontend**
 ```bash
-PORT=8080 npm start
+cd frontend
+npm install
+npm run dev
 ```
+
+Open http://localhost:5173.
 
 ## API
 
-| Method | Path          | Description                          |
-| ------ | ------------- | ------------------------------------ |
-| GET    | `/api/health` | Returns server status and uptime     |
+| Method | Path                 | Description                          |
+| ------ | -------------------- | ------------------------------------ |
+| GET    | `/api/health`        | Server status                        |
+| GET    | `/api/document-types`| The four supported document types   |
 
-## Design
-
-The interface is intentionally simple: one accent colour, clear spacing, and icons that match the text. See the design notes kept with the project for the reasons behind each choice.
+FastAPI also shows interactive docs at http://localhost:8000/docs.
