@@ -4,6 +4,8 @@ import { FileText, Scale, ShieldAlert } from 'lucide-react';
 function App() {
   const [serverStatus, setServerStatus] = useState('checking');
   const [documentTypes, setDocumentTypes] = useState([]);
+  const [problem, setProblem] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   // Ask the backend what it is running and which documents it knows about.
   useEffect(() => {
@@ -17,6 +19,15 @@ function App() {
       .then((data) => setDocumentTypes(data))
       .catch(() => setDocumentTypes([]));
   }, []);
+
+  // Count words the simple way: split on spaces and ignore empty pieces.
+  const wordCount = problem.split(' ').filter((w) => w !== '').length;
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (wordCount === 0) return;
+    setSubmitted(true);
+  }
 
   return (
     <div className="page">
@@ -34,16 +45,31 @@ function App() {
           Tell us what happened and we will help you draft a civil letter or agreement for England and Wales.
         </p>
 
-        <section className="card">
+        <form className="card" onSubmit={handleSubmit}>
           <label htmlFor="problem">What happened?</label>
           <textarea
             id="problem"
             rows={6}
+            value={problem}
+            onChange={(e) => {
+              setProblem(e.target.value);
+              setSubmitted(false);
+            }}
             placeholder="e.g. My client has not paid invoice 1042 for £1,250, which was due on 1 March..."
-            disabled
           />
-          <p className="hint">The drafting form is coming in the next stage.</p>
-        </section>
+          <div className="form-row">
+            <span className="hint">{wordCount} words</span>
+            <button type="submit" className="btn" disabled={wordCount === 0}>
+              Next
+            </button>
+          </div>
+
+          {submitted && (
+            <p className="result">
+              Thanks, we got your description. Drafting is the next stage and is not built yet.
+            </p>
+          )}
+        </form>
 
         <section>
           <h2>Document types</h2>

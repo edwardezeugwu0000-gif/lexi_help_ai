@@ -97,7 +97,37 @@ textarea {
 .hint {
   font-size: 14px;
   color: #7b8794;
-  margin: 8px 0 0;
+  margin: 0;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn {
+  background: #1d4e89;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  background: #9aa5b1;
+  cursor: not-allowed;
+}
+
+.result {
+  margin: 16px 0 0;
+  padding: 10px;
+  background: #d7f3e3;
+  color: #17603a;
+  border-radius: 6px;
 }
 
 .types {
